@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaLearn adalah platform belajar digital interaktif.">
+  <title>NexaLearn | Ruang Belajar Masa Depan</title>
+
+  <style>
+    :root {
+      --navy: #102b46;
+      --blue: #1769e0;
+      --aqua: #9be6d2;
+      --cream: #f8f6f1;
+      --ink: #182333;
+      --muted: #657184;
+      --line: #dfe5ec;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(1120px, 91%);
+      margin: auto;
+    }
+
+    /* ===== Header dan Navigasi ===== */
+    .hero {
+      min-height: 670px;
+      color: var(--white);
+      background:
+        linear-gradient(105deg, rgba(8, 28, 48, 0.95), rgba(15, 52, 79, 0.76)),
+        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80') center / cover;
+    }
+
+    .navbar {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: inherit;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span,
+    h2 span {
+      color: var(--blue);
+    }
+
+    .hero .logo span,
+    h1 span {
+      color: var(--aqua);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-menu a:hover {
+      color: var(--aqua);
+    }
+
+    .nav-button {
+      padding: 9px 17px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .hero-content {
+      padding: 115px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+    }
+
+    .eyebrow.blue {
+      color: var(--blue);
+    }
+
+    .eyebrow.light {
+      color: var(--aqua);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      line-height: 1.15;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 22px;
+      font-size: clamp(2.65rem, 6vw, 5.15rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+    }
+
+    .hero-text {
+      max-width: 610px;
+      color: #dbe7f0;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      margin-top: 29px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 19px;
+      border: 0;
+      border-radius: 8px;
+      font: 700 0.88rem Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary {
+      background: var(--aqua);
+      color: var(--navy);
+    }
+
+    .btn-ghost {
+      margin-left: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--white);
+    }
+
+    .hero-stat {
+      margin-top: 58px;
+      color: #d2e0e9;
+      font-size: 0.83rem;
+    }
+
+    .hero-stat strong {
+      color: var(--white);
+    }
+
+    /* ===== Konten Utama ===== */
+    .section {
+      padding: 95px 0;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading > p {
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      min-height: 230px;
+      padding: 28px;
+      border: 1px solid #e7eaee;
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .feature-card.featured {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .feature-icon {
+      color: var(--blue);
+      font-size: 1.8rem;
+    }
+
+    .featured .feature-icon {
+      color: var(--aqua);
+    }
+
+    .feature-card h3 {
+      margin: 16px 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .featured p {
+      color: #d3e0e9;
+    }
+
+    .journey-section,
+    .signup-section {
+      background: #e7eef8;
+    }
+
+    .journey-grid,
+    .signup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .journey-image {
+      width: 100%;
+      height: 470px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .journey-content > p:not(.eyebrow),
+    .signup-grid > div > p:not(.eyebrow) {
+      color: var(--muted);
+    }
+
+    .steps {
+      margin: 25px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 17px;
+      margin: 18px 0;
+      font-size: 0.9rem;
+    }
+
+    .steps b {
+      color: var(--blue);
+      font-size: 0.78rem;
+    }
+
+    .steps strong {
+      color: var(--navy);
+    }
+
+    /* ===== Tabel Kelas ===== */
+    .row-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      max-width: none;
+    }
+
+    .row-heading > p {
+      max-width: 360px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td small {
+      color: var(--muted);
+    }
+
+    .status {
+      padding: 5px 11px;
+      border-radius: 18px;
+      background: #daf7e9;
+      color: #08754b;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ===== Video dan Audio ===== */
+    .media-section {
+      background: var(--navy);
+    }
+
+    .media-section h2 {
+      color: var(--white);
+    }
+
+    .center {
+      margin-right: auto;
+      margin-left: auto;
+      text-align: center;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.75fr;
+      gap: 22px;
+    }
+
+    .video-box iframe {
+      display: block;
+      width: 100%;
+      height: 330px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .audio-card {
+      padding: 30px;
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .audio-label {
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .audio-card h3 {
+      margin: 15px 0;
+      font-size: 1.65rem;
+    }
+
+    .audio-card p {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    /* ===== Kuis ===== */
+    .quiz-box {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 70px;
+      padding: 48px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .quiz-box h2 {
+      color: var(--white);
+    }
+
+    .quiz-box > div > p:not(.eyebrow),
+    .quiz-content > p {
+      color: #cedce8;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .answers label {
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .result,
+    .form-result {
+      min-height: 24px;
+      margin: 13px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* ===== Formulir ===== */
+    .signup-grid {
+      align-items: start;
+      gap: 85px;
+    }
+
+    .reference {
+      font-size: 0.86rem;
+    }
+
+    .reference a {
+      color: var(--blue);
+    }
+
+    form {
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 12px 28px rgba(16, 43, 70, 0.08);
+    }
+
+    form label {
+      display: block;
+      margin: 11px 0 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    form label small {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #d7dee7;
+      border-radius: 7px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .full {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .form-result {
+      color: #08754b;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 27px 0;
+      background: #0a1f34;
+      color: #b9c7d2;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .footer-content a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .footer-content p {
+      margin: 0;
+    }
+
+    /* ===== Tampilan Ponsel ===== */
+    @media (max-width: 760px) {
+      .navbar {
+        height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        right: 4.5%;
+        left: 4.5%;
+        z-index: 5;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        border-radius: 10px;
+        background: var(--navy);
+      }
+
+      .nav-menu.show {
+        display: flex;
+      }
+
+      .nav-button {
+        text-align: center;
+      }
+
+      .hero {
+        min-height: 600px;
+      }
+
+      .hero-content {
+        padding: 86px 0;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .feature-grid,
+      .journey-grid,
+      .media-grid,
+      .quiz-box,
+      .signup-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .journey-grid,
+      .quiz-box,
+      .signup-grid {
+        gap: 35px;
+      }
+
+      .journey-image {
+        height: 330px;
+      }
+
+      .row-heading {
+        display: block;
+      }
+
+      .video-box iframe {
+        height: 235px;
+      }
+
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="beranda">
+    <nav class="container navbar">
+      <a class="logo" href="#beranda">Nexa<span>Learn</span></a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">
+        ☰
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#kelas">Kelas</a></li>
+        <li><a href="#media">Media</a></li>
+        <li><a class="nav-button" href="#daftar">Daftar</a></li>
+      </ul>
+    </nav>
+
+    <div class="container hero-content">
+      <p class="eyebrow">✦ BELAJAR • BERKARYA • BERTUMBUH</p>
+      <h1>Temukan versi <span>terbaikmu</span> melalui belajar.</h1>
+      <p class="hero-text">NexaLearn adalah ruang belajar digital yang mengubah rasa ingin tahu menjadi keterampilan nyata melalui materi singkat, media interaktif, dan latihan praktis.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#kelas">Mulai Eksplorasi →</a>
+        <a class="btn btn-ghost" href="#media">Lihat Materi</a>
+      </div>
+
+      <div class="hero-stat">
+        <strong>1.250+</strong> pembelajar telah memulai perjalanan mereka ✦
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container" id="fitur">
+      <div class="section-heading">
+        <p class="eyebrow blue">CARA BELAJAR BARU</p>
+        <h2>Kecilkan langkahnya.<br><span>Besarkan dampaknya.</span></h2>
+        <p>Belajar efektif tidak selalu rumit. Kami menyiapkan semua yang kamu perlukan untuk mulai berkembang.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Materi Terarah</h3>
+          <p>Pelajari topik dari dasar hingga siap dipraktikkan melalui alur yang jelas.</p>
+        </article>
+
+        <article class="feature-card featured">
+          <div class="feature-icon">◈</div>
+          <h3>Latihan Interaktif</h3>
+          <p>Uji pemahamanmu seketika dan lihat progres belajarmu setiap hari.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">↗</div>
+          <h3>Akses Fleksibel</h3>
+          <p>Belajar sesuai ritmemu, dari perangkat mana saja dan kapan saja.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section journey-section">
+      <div class="container journey-grid">
+        <img class="journey-image" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80" alt="Mahasiswi membaca buku di perpustakaan">
+
+        <div class="journey-content">
+          <p class="eyebrow blue">PERJALANANMU</p>
+          <h2>Jadikan konsistensi sebagai <span>kekuatanmu.</span></h2>
+          <p>Mulai dengan tujuan sederhana, lalu tumbuh melalui kebiasaan baik yang dilakukan berulang kali.</p>
+
+          <ol class="steps">
+            <li><b>01</b><div><strong>Tetapkan tujuan</strong><br>Fokus pada satu hasil yang ingin kamu capai.</div></li>
+            <li><b>02</b><div><strong>Pilih satu kelas</strong><br>Pelajari sesuai tingkat kemampuanmu saat ini.</div></li>
+            <li><b>03</b><div><strong>Praktik & evaluasi</strong><br>Kerjakan latihan dan rayakan progres kecilmu.</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="kelas">
+      <div class="section-heading row-heading">
+        <div>
+          <p class="eyebrow blue">PILIH JALANMU</p>
+          <h2>Kelas yang sedang <span>bersinar.</span></h2>
+        </div>
+        <p>Setiap kelas dibuat untuk membantumu bergerak dari memahami menuju menciptakan.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kelas</th><th>Level</th><th>Durasi</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Dasar HTML & CSS</strong><br><small>Bangun halaman web pertamamu</small></td><td>Pemula</td><td>4 Minggu</td><td><span class="status">Tersedia</span></td></tr>
+            <tr><td><strong>JavaScript Playground</strong><br><small>Buat website menjadi interaktif</small></td><td>Menengah</td><td>6 Minggu</td><td><span class="status">Tersedia</span></td></tr>
+            <tr><td><strong>Digital Wisdom</strong><br><small>Berpikir cerdas di dunia digital</small></td><td>Pemula</td><td>3 Minggu</td><td><span class="status">Tersedia</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section media-section" id="media">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="eyebrow blue">BELAJAR DENGAN CARA YANG KAMU SUKA</p>
+          <h2>Putar. Simak. <span>Pahami.</span></h2>
+        </div>
+
+        <div class="media-grid">
+          <div class="video-box">
+			<iframe width="560" height="315" src="https://www.youtube.com/embed/3U1AhjEf7DM?si=MY40-MnCQLMjxwVz" title="Belajar HTML & CSS untuk Pemula" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+
+          <article class="audio-card">
+            <span class="audio-label">AUDIO FOKUS</span>
+            <h3>Teman belajar<br>yang tenang.</h3>
+            <p>Putar audio instrumental saat kamu membaca dan mengerjakan latihan.</p>
+            <audio controls>
+				<source src="https://github.com/petanikode/belajar-html/raw/master/audio/Ngoni.mp3" type="audio/mpeg">
+				Browsermu tidak mendukung tag audio, upgrade donk!
+			</audio>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="quiz-box">
+        <div>
+          <p class="eyebrow light">CEK PEMAHAMAN</p>
+          <h2>Siap untuk tantangan kecil?</h2>
+          <p>Jawab pertanyaan di samping dan dapatkan respons langsung.</p>
+        </div>
+
+        <div class="quiz-content">
+          <p><strong>Bahasa yang membuat website menjadi interaktif adalah …</strong></p>
+          <div class="answers">
+            <label><input type="radio" name="quiz" value="HTML"> HTML</label>
+            <label><input type="radio" name="quiz" value="CSS"> CSS</label>
+            <label><input type="radio" name="quiz" value="JavaScript"> JavaScript</label>
+          </div>
+          <button class="btn btn-primary" id="check-quiz" type="button">Cek Jawaban</button>
+          <p id="quiz-result" class="result" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section signup-section" id="daftar">
+      <div class="container signup-grid">
+        <div>
+          <p class="eyebrow blue">MULAI SEKARANG</p>
+          <h2>Rasa ingin tahu adalah awal dari <span>masa depan.</span></h2>
+          <p>Daftarkan dirimu dan pilih kelas pertama yang ingin kamu jelajahi.</p>
+          <p class="reference">Butuh referensi belajar web? Kunjungi <a href="https://developer.mozilla.org/id/" target="_blank" rel="noopener">MDN Web Docs</a>.</p>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <label for="name">Nama lengkap</label>
+          <input id="name" type="text" placeholder="Contoh: Nabila Putri" required>
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="nama@email.com" required>
+
+          <label for="course">Kelas pilihan</label>
+          <select id="course" required>
+            <option value="">Pilih kelas</option>
+            <option>Dasar HTML & CSS</option>
+            <option>JavaScript Playground</option>
+            <option>Digital Wisdom</option>
+          </select>
+
+          <label for="message">Pesan <small>(opsional)</small></label>
+          <textarea id="message" rows="3" placeholder="Tulis pertanyaanmu di sini"></textarea>
+
+          <button class="btn btn-primary full" type="submit">Daftar ke NexaLearn →</button>
+          <p id="form-result" class="form-result" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <a class="logo" href="#beranda">Nexa<span>Learn</span></a>
+      <p>© 2026 NexaLearn. Dibuat untuk proyek website edukasi.</p>
+      <a href="#beranda">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', function () {
+      navMenu.classList.toggle('show');
+
+      if (navMenu.classList.contains('show')) {
+        menuToggle.textContent = '✕';
+      } else {
+        menuToggle.textContent = '☰';
+      }
+    });
+
+    document.querySelectorAll('.nav-menu a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navMenu.classList.remove('show');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('check-quiz').addEventListener('click', function () {
+      const selectedAnswer = document.querySelector('input[name="quiz"]:checked');
+      const quizResult = document.getElementById('quiz-result');
+
+      if (!selectedAnswer) {
+        quizResult.textContent = 'Pilih satu jawaban terlebih dahulu.';
+        quizResult.style.color = '#ffd682';
+        return;
+      }
+
+      if (selectedAnswer.value === 'JavaScript') {
+        quizResult.textContent = 'Benar! JavaScript membuat halaman website menjadi interaktif.';
+        quizResult.style.color = '#9be6d2';
+      } else {
+        quizResult.textContent = 'Belum tepat. Coba ingat lagi fungsi utama JavaScript.';
+        quizResult.style.color = '#ffd682';
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const course = document.getElementById('course').value;
+      const formResult = document.getElementById('form-result');
+
+      if (!name || !email || !course) {
+        formResult.textContent = 'Mohon lengkapi nama, email, dan pilihan kelas.';
+        formResult.style.color = '#c22d2d';
+        return;
+      }
+
+      formResult.textContent = `Terima kasih, ${name}! Kamu berhasil mendaftar kelas ${course}.`;
+      formResult.style.color = '#08754b';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
